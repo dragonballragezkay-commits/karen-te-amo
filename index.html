@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Una Pregunta Importante</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #1e1e2f, #2b2b45);
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            font-size: 40px;
+            margin-bottom: 40px;
+        }
+
+        .question {
+            margin: 60px 0;
+            display: none;
+        }
+
+        button {
+            padding: 12px 30px;
+            margin: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .yes {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .no {
+            background-color: #f44336;
+            color: white;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        #finalMessage {
+            display: none;
+            margin-top: 50px;
+            text-align: left;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 15px;
+            line-height: 1.8;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Hay algo importante que quiero preguntarte...</h1>
+
+<div id="q1" class="question" style="display:block;">
+    <h2>¿Quieres seguir conmigo?</h2>
+    <button class="yes" onclick="nextQuestion(1, true)">SI</button>
+    <button class="no" onclick="noAnswer()">NO</button>
+</div>
+
+<div id="q2" class="question">
+    <h2>Si dijiste que "sí"... ¿estás segura?</h2>
+    <button class="yes" onclick="nextQuestion(2, true)">SI</button>
+    <button class="no" onclick="noAnswer()">NO</button>
+</div>
+
+<div id="q3" class="question">
+    <h2>¿Prometes arreglar desde el corazón y no desde el orgullo?</h2>
+    <button class="yes" onclick="nextQuestion(3, true)">SI</button>
+    <button class="no" onclick="noAnswer()">NO</button>
+</div>
+
+<div id="q4" class="question">
+    <h2>Entonces… ¿estás lista para arreglar?</h2>
+    <button class="yes" onclick="nextQuestion(4, true)">SI</button>
+    <button class="no" onclick="noAnswer()">NO</button>
+</div>
+
+<div id="q5" class="question">
+    <h2>Entonces… ¿mereces ver mi mensaje desde el corazón?</h2>
+    <button class="yes" onclick="showFinalMessage()">SI</button>
+    <button class="no" onclick="noAnswer()">NO</button>
+</div>
+
+<div id="finalMessage">
+    <h2>Este es mi mensaje desde el corazón ❤️</h2>
+
+    <p>
+    Me gustaría empezar diciendo algo claro: yo quiero seguir contigo, y quiero que esto funcione. 
+    No quiero empezar con otra persona, porque si sigo aquí es porque todavía creo en nosotros. 
+    Pero también quiero que entiendas algo importante: esto es de los dos. 
+    No puede ser que solo uno esté intentando arreglar mientras el otro solo escucha y repite “ya sé” o “sí sé” sin hacer nada diferente.
+    </p>
+
+    <p>
+    Sobre lo que mencionaste de que te dije “no piensas”, estás malinterpretando lo que quise decir. 
+    No fue un ataque a tu inteligencia ni nada parecido. Me refería a que no estabas pensando en las consecuencias 
+    de lo que pasó, ni en cómo me afectó. Para mí, pensar también es hacerse responsable y actuar para mejorar.
+    </p>
+
+    <p>
+    Lo mismo con “no me importa lo que hagas”. No lo dije porque realmente no me importes. 
+    Lo dije porque estaba cansado. Cansado de pedir que arregles las cosas y sentir que no había un esfuerzo real.
+    </p>
+
+    <p>
+    Tienes que entender que también me canso. También me agota sentir que hablo y no soy entendido. 
+    No estoy diciendo que yo sea perfecto. Seguro también me equivoco en cómo digo las cosas. 
+    Pero al menos estoy aquí explicando lo que siento porque quiero arreglarlo.
+    </p>
+
+    <p>
+    En vacaciones me dijiste que ya habías cambiado. Yo quiero creer en eso. 
+    Pero las palabras se demuestran con hechos. Este es el momento perfecto para demostrarme 
+    que lo que dijiste no fue solo algo para calmar el momento.
+    </p>
+
+    <p>
+    Yo no quiero pelear. No quiero competir a ver quién tiene más razón. 
+    Quiero que ambos reconozcamos lo que hicimos mal y que ambos hagamos algo para mejorar.
+    </p>
+
+    <p>
+    Porque una relación no se arregla sola. Se arregla con intención, con humildad, 
+    con acciones y con ganas reales de mejorar. 
+    Y yo estoy dispuesto a poner de mi parte, pero necesito ver que tú también lo estás.
+    </p>
+
+    <h3 style="text-align:center; margin-top:40px;">❤️ ESTO DEBES PONER AL FINAL ❤️</h3>
+</div>
+
+<script>
+    function nextQuestion(current, answer) {
+        if (!answer) {
+            noAnswer();
+            return;
+        }
+        document.getElementById("q" + current).style.display = "none";
+        document.getElementById("q" + (current + 1)).style.display = "block";
+    }
+
+    function showFinalMessage() {
+        document.getElementById("q5").style.display = "none";
+        document.getElementById("finalMessage").style.display = "block";
+    }
+
+    function noAnswer() {
+        alert("Si la respuesta es NO... entonces no tiene sentido seguir leyendo esto.");
+        location.reload();
+    }
+</script>
+
+</body>
+</html>
